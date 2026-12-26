@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>@ViewData["Title"]</title>
+
+        <script src="~/js/tailwind-3.4.17.js"></script>
+    </head>
+    <body>
+
+        <header class="w-full bg-white shadow-sm border-b border-gray-100">
+            <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                
+                <!-- Logo / Website Name -->
+                <a asp-controller="Home" asp-action="Index"
+                class="text-2xl font-bold tracking-tight text-gray-900">
+                    KV<span class="text-blue-600">.</span>
+                </a>
+
+                <!-- Navigation Links -->
+                <div class="flex items-center gap-2">
+                    <a asp-controller="Home" asp-action="Index"
+                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200">
+                        Home
+                    </a>
+
+                    <a asp-controller="Home" asp-action="About"
+                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200">
+                        About
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Privacy"
+                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200">
+                        Privacy
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Terms"
+                    class="px-4 py-2 rounded-lg text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200">
+                        Terms
+                    </a>
+                </div>
+
+            </nav>
+        </header>
+        
+        <hr />
+
+        <main>
+            @RenderBody()
+        </main>
+
+        <footer>
+            2026 KV Website
+        </footer>
+
+        @await RenderSectionAsync("Scripts", required: false)
+        
+    </body>
+</html>

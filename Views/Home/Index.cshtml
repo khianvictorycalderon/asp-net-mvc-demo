@@ -1,0 +1,23 @@
+@model asp_net_mvc_demo.ViewModels.HomeViewModel
+@{ ViewData["Title"] = "Home page"; }
+
+<h1>Home page</h1>
+<p>This is the first website that uses sees!</p>
+
+<hr />
+
+<div>
+    <ul class="list-disc">
+        @foreach (var student in Model.Students)
+        {
+            <li>
+                @student.FirstName @student.LastName
+            </li>
+        }
+    </ul>
+
+    Teacher: @(
+        $"{(string.IsNullOrWhiteSpace(Model.Teacher?.FirstName) ? "Unknown name" : Model.Teacher.FirstName)} " +
+        $"{(string.IsNullOrWhiteSpace(Model.Teacher?.LastName) ? "Unknown name" : Model.Teacher.LastName)}"
+    )
+</div>
